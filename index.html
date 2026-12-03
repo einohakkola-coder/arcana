@@ -88,99 +88,209 @@ body{min-height:100vh;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-b
 .sw:checked{background:var(--a)}.sw:checked::after{left:23px}
 input[type=time]{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:8px;font-size:16px;color-scheme:dark}
 .link{background:none;border:0;color:var(--muted);text-decoration:underline;font-size:13px;cursor:pointer;margin-top:10px}
+.q{white-space:pre-line}
+.logo{font-size:19px;letter-spacing:.18em}
+.ln{animation:none}
+.row2{display:flex;gap:8px;margin:12px 0 0}
+.qa{flex:1;background:var(--card);border:1px solid var(--line);color:var(--text);border-radius:14px;padding:11px 4px;font-weight:800;font-size:13px;cursor:pointer;font-family:inherit}
+.qa:active{transform:scale(.96)}
+.help{display:block;margin:12px auto 0;background:none;border:0;color:var(--muted);font-weight:800;font-size:14px;cursor:pointer;font-family:inherit}
+.dock.hl{background:#141c3df5;animation:up .3s}.dock.hl b{color:#8fb0ff}.dock.hl .btn{background:#4a6cf7;box-shadow:0 5px 0 #2f47b3}
+.toast{position:fixed;top:calc(env(safe-area-inset-top,0px) + 12px);left:50%;background:#fff;color:#1d1a2b;font-weight:900;padding:10px 16px;border-radius:99px;z-index:30;white-space:nowrap;animation:drop 2.6s both}
+@keyframes drop{0%{transform:translate(-50%,-90px)}12%,85%{transform:translate(-50%,0)}100%{transform:translate(-50%,-90px)}}
+.mt{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mt .opt{font-size:13px;padding:10px;margin:0 0 10px;min-height:54px}
+.mg{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.mg .opt{justify-content:center;font-size:30px;padding:12px 0;margin:0}
+.cd{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.bars{display:flex;gap:8px;align-items:flex-end;margin:10px 0 16px}.bars div{flex:1;text-align:center}.bars i{display:block;background:linear-gradient(var(--b),var(--a));border-radius:6px 6px 0 0;min-height:3px}.bars small{display:block;color:var(--muted);font-size:11px;margin-top:2px}
+.row small{display:block}.sheet{max-height:80vh;overflow-y:auto}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+#app,.ov{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+@keyframes up{0%{transform:translateY(100%)}65%{transform:translateY(-8px)}100%{transform:none}}
+@keyframes qin{from{opacity:0;transform:translateX(40px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes oin{0%{opacity:0;transform:translateY(24px) scale(.94)}60%{transform:translateY(-4px) scale(1.01)}100%{opacity:1;transform:none}}
+@keyframes grow{from{width:var(--f)}}
+@keyframes sheen{to{transform:translateX(100%)}}
+@keyframes glow{0%{box-shadow:0 0 0 0 #3ecf8e99}100%{box-shadow:0 0 0 18px #3ecf8e00}}
+@keyframes flt{0%{opacity:0;transform:translateY(10px) scale(.6)}20%{opacity:1;transform:translateY(-8px) scale(1.2)}100%{opacity:0;transform:translateY(-70px) scale(1)}}
+@keyframes tip{from{opacity:0;transform:translateY(6px) scale(.8)}}
+@keyframes wig{0%,100%{transform:rotate(0)}25%{transform:rotate(-12deg)}75%{transform:rotate(12deg)}}
+.in .q{animation:qin .45s cubic-bezier(.2,.9,.3,1) both}
+.in .opt{animation:oin .5s cubic-bezier(.2,.9,.3,1) both}
+.in .opt:nth-child(2){animation-delay:.08s}.in .opt:nth-child(3){animation-delay:.16s}.in .opt:nth-child(4){animation-delay:.24s}.in .opt:nth-child(5){animation-delay:.32s}
+.opt.sel{transform:translateY(-2px) scale(1.01)}
+.opt.ok{animation:pop .5s cubic-bezier(.3,1.6,.5,1),glow .8s ease-out}
+.qhead .bar i{animation:grow .7s cubic-bezier(.2,.9,.3,1);position:relative}
+.qhead .bar i::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,#fff6,transparent);transform:translateX(-100%);animation:sheen 2.2s infinite}
+.nr{display:flex;gap:12px;align-items:stretch}
+.nr .btn{width:auto;flex:1;animation:pop .5s .1s both}
+.qm{flex:none;width:54px;border:0;border-radius:16px;background:#ff3b4e;color:#fff;font-size:24px;font-weight:900;box-shadow:0 5px 0 #b02335;cursor:pointer;font-family:inherit;animation:pop .5s .2s both,wig .6s 1s}
+.qm:active{transform:translateY(4px);box-shadow:0 1px 0 #b02335}
+.fx{position:absolute;right:22px;top:-34px;font-style:normal;font-weight:900;color:var(--gold);font-size:22px;animation:flt 1.2s ease-out both;pointer-events:none}
+.tr{position:fixed;z-index:99;pointer-events:none;background:#fff;color:#1a1630;border-radius:12px;padding:6px 12px;text-align:center;box-shadow:0 8px 24px #0009;animation:tip .22s cubic-bezier(.3,1.6,.5,1);max-width:80vw}
+.tr small{display:block;font-size:11px;opacity:.6}.tr b{font-size:16px}
+.tr::after{content:"";position:absolute;left:var(--ax);bottom:-6px;width:12px;height:12px;background:#fff;transform:translateX(-50%) rotate(45deg)}
+.stats>div{animation:oin .6s both}.stats>div:nth-child(2){animation-delay:.15s}.stats>div:nth-child(3){animation-delay:.3s}
+.center .big{animation:pop .6s cubic-bezier(.3,1.6,.5,1) both,bob 2.4s .6s ease-in-out infinite}
 </style>
 </head>
 <body>
 <div id="stars"></div>
 <div id="app"></div>
 <script>
-const T="True",F="False";
-const UNITS=[
-{t:"Foundations",l:[
-{n:"The Mindset",e:"🧠",q:[
-["Mentalism is best described as…",["Real telepathy","A performance art that creates the illusion of mind reading","Medical hypnosis","Pure sleight of hand"],1,"It’s theatre: psychology, showmanship and technique combined."],
-["Which skill matters most to a mentalist?",["Memorizing card decks","Guiding people’s attention and expectations","Speaking loudly","Wearing a dark suit"],1,"Controlling attention and expectation powers nearly every effect."],
-["A good mentalist should claim to have genuine psychic powers.",[T,F],1,"Honest framing (“this is an experiment in suggestion”) is more credible and more ethical."],
-["Presentation vs. method: which wins?",["Method only","Presentation matters as much as method","Neither matters","Only the prop"],1,"A clever method delivered flatly is forgettable."]]},
-{n:"Cold Reading",e:"🔮",q:[
-["The Barnum effect means people…",["Hate vague statements","Accept vague, general statements as personally accurate","Never trust strangers","Remember numbers better"],1,"Broad statements feel personal when we want them to."],
-["Which is the best Barnum-style line?",["Your cat is named Max","You sometimes doubt yourself, though others rarely see it","You were born on May 4","You own a red car"],1,"It fits almost everyone, so it almost always lands."],
-["Your richest source of cold-reading clues is…",["Observation: clothing, posture, reactions","Luck","Random guessing","Ignoring the person"],0,"Details like jewelry, age and body language narrow the guesses."],
-["A guess misses. What should you do?",["Insist you’re right","Reframe using their reaction and move on smoothly","Stop the show","Apologize repeatedly"],1,"Adapt in real time; misses are data."]]}]},
-{t:"Reading People",l:[
-{n:"Reactions",e:"👁️",q:[
-["Why observe a person’s baseline first?",["To know how they normally behave before drawing conclusions","To embarrass them","It’s not useful","To pick a volunteer"],0,"A change from baseline is meaningful; a habit is not."],
-["Crossed arms prove someone is lying.",[T,F],1,"Single cues are unreliable. Look for clusters of changes."],
-["Which question gives you the most information?",["Closed: “Is it a man?”","Open: “Tell me about someone important to you.”","Yes/no only","None"],1,"Open questions make people volunteer details."],
-["Treat micro-reactions as…",["Proof","Clues to test","Noise to ignore","Magic"],1,"Test a clue gently and watch the response."]]},
-{n:"Influence",e:"🎯",q:[
-["Asked to pick a number 1–10, people most often say…",["1","5","7","10"],2,"7 is the classic favorite, a psychological forcing tendency."],
-["Equivoque (magician’s choice) works because…",["Wording makes any choice lead to your intended outcome","It’s random","It needs a stooge","It’s hypnosis"],0,"The spectator feels free while every path fits your plan."],
-["Suggestion works best when it feels like…",["An order","The spectator’s own free decision","A threat","A trick"],1,"People resist commands but own their choices."],
-["Matching someone’s pace and tone builds…",["Rapport","Suspicion","Distance","Confusion"],0,"Mirroring pace makes people feel understood."]]}]},
-{t:"Memory & Stage",l:[
-{n:"Memory Palace",e:"🏛️",q:[
-["The method of loci stores information using…",["Rhyme only","Familiar places linked to vivid images","Repetition alone","Flashcards"],1,"Walk a known route and place images along it."],
-["The best memory images are…",["Plain and small","Vivid, absurd and emotional","Quiet","Abstract"],1,"Weird, bold images stick."],
-["In a peg system, “one = bun” is…",["A number-word association","A password","A cooking tip","Invalid"],0,"Pegs give each number a fixed hook for new items."],
-["To recall a list in order, you…",["Jump randomly","Walk the route in the same order","Skip the middle","Recite fast"],1,"The route preserves the sequence."]]},
-{n:"Showmanship",e:"🎭",q:[
-["Misdirection is…",["Hiding the stage","Steering attention away from the method","Lying about your name","Talking louder"],1,"Attention is the real prop."],
-["Why avoid repeating a trick for the same audience?",["It tires you","Repetition gives clues to the method","It’s illegal","Nobody cares"],1,"Variation keeps the method hidden."],
-["Which is ethical?",["Fake psychic claims for money","Giving medical or grief advice as a ‘psychic’","Clear entertainment framing","Targeting vulnerable people"],2,"Entertain, never exploit."],
-["A great ending should…",["Fade out","Deliver a clear moment of astonishment while respecting the spectator","Expose the method","Run long"],1,"End strong, kindly and clearly."]]}]}
-];
-
-const flat=UNITS.flatMap((u,ui)=>u.l.map(l=>({...l,ui})));
-const HUE=[265,325,195];
-const LV=[[0,"Novice"],[60,"Apprentice"],[150,"Adept"],[300,"Mentalist"],[500,"Grandmaster"]];
-let S={xp:0,done:[],streak:0,last:"",snd:true,rem:false,remTime:"19:00",notified:""};
+const TP=[
+["Mindset & Ethics","🎭",["Presentation|Framing an effect as a story or experience so it feels meaningful","Honest framing|Calling it entertainment or suggestion rather than claiming psychic power","Rapport|A feeling of ease and trust between performer and spectator","Confidence|Calm certainty that makes unusual claims feel believable","Spectator care|Never humiliating or exploiting a volunteer for a laugh","Practice|Rehearsing patter and timing aloud until it feels natural","Curiosity|Staying fascinated by why people think and choose as they do","Patience|Letting a reveal build instead of rushing to the punchline","Consent|Making sure a volunteer is comfortable before and during an effect","Humility|Admitting a miss gracefully and making it part of the show"]],
+["Cold Reading","🔮",["Barnum statement|A vague claim that feels personal to almost everyone","Rainbow ruse|Describing a trait and its opposite so you are always right","Shotgunning|Firing many guesses quickly and keeping whatever gets a reaction","Fishing|Asking loose questions so the person supplies the details","Hot reading|Using information gathered in advance without the person knowing","Warm reading|Making educated guesses from age, dress and context","Subjective validation|Finding meaning in a statement because it feels relevant to you","Confirmation bias|Remembering the hits and forgetting the misses","Open question|A question that invites a long answer instead of yes or no","Pivoting|Reframing a miss using the person’s reaction and moving on"]],
+["Body Language","👁️",["Baseline|How someone normally behaves when relaxed and at ease","Cluster|Several matching signals together, stronger evidence than one cue","Mirroring|Unconsciously copying another person’s posture or pace","Micro-expression|A brief flash of emotion on the face lasting a fraction of a second","Pupil dilation|Pupils widen with interest or arousal, and also in dim light","Gaze direction|Where eyes drift, which is unreliable as a lie detector","Self-touch|Touching face or neck, often a sign of stress or comfort","Posture shift|A sudden change in stance, worth noting against the baseline","Ideomotor effect|Tiny unconscious muscle movements that follow a thought","Context|The surrounding situation that changes what a signal means"]],
+["Influence & Forces","🎯",["Equivoque|Wording that makes any choice lead to the same outcome","Forcing|Steering a free choice toward an outcome you already know","Anchoring|A first number or idea that shapes later judgments","Priming|Earlier exposure that nudges what someone thinks of next","Number bias|People asked to pick 1 to 10 most often say seven","Reciprocity|Feeling pulled to return something offered first","Social proof|Following what others around us seem to be doing","Scarcity|Valuing something more when it appears limited","Foot-in-the-door|Agreeing to a small request makes a bigger one likelier","Choice illusion|Offering options that feel free but all serve your plan"]],
+["Memory Skills","🏛️",["Method of loci|Placing vivid images along a familiar route to remember them","Memory palace|A well-known building used as the stage for mental images","Peg system|Fixed hook words for numbers that new items attach to","Chunking|Grouping digits or items into small, easy units","Visualization|Turning abstract facts into bright, strange, specific pictures","Association|Linking a new item to something you already know","Mnemonic|Any memory aid, such as a rhyme or acronym","Spaced repetition|Reviewing material at growing intervals so it sticks","Major system|Turning digits into consonant sounds to build words","Story link|Chaining items into a short, vivid story in order"]],
+["Misdirection","🪄",["Misdirection|Steering attention away from the moment that matters","Time misdirection|Letting a moment pass so the cause is forgotten","Offbeat|The relaxed moment after a key action when attention drops","Natural action|Moving without tension so nothing looks suspicious","Attention|The limited resource a performer guides on purpose","Inattentional blindness|Missing an obvious thing while focused elsewhere","Change blindness|Failing to notice a change that happens during a distraction","Eye contact|A strong tool for pulling a crowd’s focus to your face","Spoken question|A query that draws thought away from the action","Pacing|Controlling speed so key moments feel calm and unhurried"]],
+["Words & Patter","🗣️",["Patter|The spoken script that frames and drives an effect","Suggestion|An idea offered gently so the person adopts it as their own","Presupposition|Wording that treats an outcome as already happening","Ambiguity|Deliberately loose phrasing that fits many answers","Pace and lead|Matching someone’s state, then guiding it somewhere new","Embedded command|A phrase tucked into a sentence to feel like their own idea","Callback|Returning to an earlier detail for a satisfying echo","Pause|A silence that adds weight to the next sentence","Metaphor|A comparison that makes an idea vivid and memorable","Rule of three|Listing three things because the pattern feels complete"]],
+["Mind Biases","🧩",["Hindsight bias|Believing an outcome was obvious after it is known","Selective memory|Recalling hits and forgetting misses in a reading","Illusory correlation|Seeing a link between two things that are unrelated","Authority bias|Trusting a confident expert more than the facts warrant","Pareidolia|Seeing faces or patterns in random shapes","Availability bias|Judging likelihood by how easily examples come to mind","Self-serving bias|Crediting success to skill and failure to bad luck","Frequency illusion|Noticing something everywhere right after you learn of it","Gambler’s fallacy|Thinking past random results change the next outcome","Primacy effect|Remembering the first items in a list best"]],
+["Stagecraft","🎪",["Opening|The first moments that set the tone and win attention","Climax|The strongest moment of an effect, saved for the end","Volunteer|A spectator invited to help, ideally relaxed and willing","Reveal|The final moment when the outcome is shown clearly","Stage presence|The calm energy that makes people watch you","Blocking|Planning where you stand and move so everyone sees","Show rhythm|Alternating big and small moments to keep interest","Script|Writing exactly what you will say for each beat","Rehearsal|Running the full routine until it flows without thinking","Audience read|Watching the crowd’s energy and adjusting on the fly"]],
+["Classic Effects","📜",["Book test|A thought-of word from a freely chosen page is named","Billet reading|Answering a question the spectator wrote on folded paper","Prediction|A sealed forecast shown to match a later free choice","Drawing duplication|Reproducing a sketch the spectator only imagined","Mind reading|Performing the apparent knowing of a hidden thought","Muscle reading|Following a person’s tiny movements to find a hidden object","Psychometry|Seeming to learn about someone by holding their belongings","Telekinesis|The claimed moving of objects by thought, shown as theatre","Séance|A staged gathering that seems to contact spirits","Spoon bending|A classic stunt of seeming to bend metal with the mind"]]];
+const F=[];TP.forEach((t,ti)=>t[2].forEach(s=>{const[a,b]=s.split("|");F.push({t:ti,term:a,def:b})}));
+const LES=[];const NU=30,PER=20;for(let u=0;u<NU;u++)for(let l=0;l<PER;l++)LES.push({u,l,t:u%10,lv:u/10|0,boss:l===PER-1});
+const RN=["I","II","III","IV","V"];
+const LV=[[0,"Novice"],[60,"Apprentice"],[150,"Adept"],[300,"Mentalist"],[600,"Illusionist"],[1000,"Master"],[2000,"Grandmaster"],[4000,"Oracle"],[8000,"Arcane Legend"],[15000,"Mind Sovereign"],[30000,"Mythic Seer"],[60000,"Eternal Mind"]];
+const rk=x=>LV.filter(l=>x>=l[0]).length-1;
+let S={xp:0,done:[],streak:0,last:"",snd:true,rem:false,remTime:"19:00",notified:"",hearts:5,hd:"",tries:{},wrong:[],bd:[],ok:0,les:0,perf:0,boss:0,helps:0,q:null,hist:{},seen:[],mem:0,hi:0,bc:0,bs:0,tot:0,nb:0};
 try{const r=localStorage.getItem("arcana");if(r)S={...S,...JSON.parse(r)}}catch(e){}
 const save=()=>{try{localStorage.setItem("arcana",JSON.stringify(S))}catch(e){}};
 const $=document.getElementById("app"),dk=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"),day=()=>dk(new Date());
-let L=null,AC;
+let AC,G=null;
 /* sound */
 function ac(){if(!AC)try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}if(AC&&AC.state==="suspended")AC.resume();return AC}
 function tn(f,t,d,ty="sine",v=.15){if(!S.snd)return;const a=ac();if(!a)return;const o=a.createOscillator(),g=a.createGain(),s=a.currentTime+t;o.type=ty;o.frequency.value=f;g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(v,s+.01);g.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(g);g.connect(a.destination);o.start(s);o.stop(s+d+.05)}
 const sfx={tap:()=>tn(520,0,.07,"triangle",.1),ok:()=>{tn(660,0,.12);tn(880,.09,.22)},no:()=>{tn(200,0,.18,"sawtooth",.08);tn(150,.12,.25,"sawtooth",.08)},win:()=>[523,659,784,1047,1319].forEach((f,i)=>tn(f,i*.1,.35,"triangle",.14)),lose:()=>[392,330,262].forEach((f,i)=>tn(f,i*.18,.4,"sine",.14))};
 const vib=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
 function confetti(){let h="";for(let i=0;i<40;i++)h+=`<i style="left:${Math.random()*100}%;--c:${Math.random()*360|0};--d:${1.8+Math.random()*1.6}s;--dl:${Math.random()*.5}s;--r:${Math.random()*720-360|0}deg"></i>`;const d=document.createElement("div");d.className="conf";d.innerHTML=h;document.body.appendChild(d);setTimeout(()=>d.remove(),4200)}
+
+sfx.ok=(c=0)=>{tn(660+c*45,0,.12);tn(880+c*45,.09,.22)};
+function rollover(){let ch=0;if(S.hd!==day()){S.hearts=5;S.hd=day();ch=1}if(!S.q||S.q.d!==day()){S.q={d:day(),xp:0,les:0,ok:0,c:[0,0,0],ph:0};ch=1}if(S.q.ph==null)S.q.ph=0;if(ch)save();return ch}
+rollover();
+const addXp=n=>{S.xp+=n;S.q.xp+=n;S.hist[day()]=(S.hist[day()]||0)+n;if(G)G.xp+=n};
+function toast(t){const d=document.createElement("div");d.className="toast";d.textContent=t;d.style.marginTop=document.querySelectorAll(".toast").length*46+"px";document.body.appendChild(d);setTimeout(()=>d.remove(),2700)}
+function modal(h){const d=document.createElement("div");d.className="ov";d.onclick=e=>{if(e.target===d)d.remove()};d.innerHTML=`<div class="sheet">${h}</div>`;document.body.appendChild(d);return d}
+/* generator */
+function rg(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const shuf=(a,r)=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=r()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const near=(c,pool,n,r)=>pool.filter(x=>x!==c).map(x=>[Math.abs(x.length-c.length)+r()*12,x]).sort((a,b)=>a[0]-b[0]).slice(0,n).map(x=>x[1]);
+function qOf(id,ty,lv,r){
+const f=F[id],pool=lv>=2?F.filter(x=>x!==f&&(x.t===f.t||r()<.5)):F.filter(x=>x!==f&&x.t===f.t),n=lv?3:2,e=`${f.term} — ${f.def}.`;
+if(ty===0){const o=shuf([f.term,...near(f.term,pool.map(x=>x.term),n,r)],r);return{k:"mc",p:`Which technique is this?\n“${f.def}”`,o,a:o.indexOf(f.term),e,f:id}}
+if(ty===1){const o=shuf([f.def,...near(f.def,pool.map(x=>x.def),n,r)],r);return{k:"mc",p:`What does “${f.term}” mean?`,o,a:o.indexOf(f.def),e,f:id}}
+const tr=r()<.5,alt=near(f.def,pool.map(x=>x.def),3,r),d=tr?f.def:alt[r()*alt.length|0];
+return{k:"mc",p:`True or false?\n“${f.term}” means: ${d}`,o:["True","False"],a:tr?0:1,e,f:id}}
+const mtQ=(ids,r)=>({k:"mt",ids,t:shuf(ids,r),d:shuf(ids,r),f:ids[0],e:"All matched: "+ids.map(i=>F[i].term).join(", ")+"."});
+function build(i){
+const L=LES[i],r=rg(i*977+(S.tries[i]||0)*131+7),ids=TP[L.t][2].map((_,k)=>L.t*10+k),s=(L.l*3+L.lv*2+(L.l>=10?5:0))%10;
+let fs=L.boss?shuf(ids,r).slice(0,6):[0,1,2,3].map(k=>ids[(s+k)%10]);
+const rv=F.map((_,k)=>k).filter(k=>F[k].t!==L.t);fs=[...fs,rv[r()*rv.length|0]];
+const lv=L.lv+(L.l>=10?1:0)+(L.boss?1:0),tys=lv?[0,1,2,2]:[0,1,2],qs=fs.map(id=>qOf(id,tys[r()*tys.length|0],lv,r));
+if(lv>=1)qs.splice(2,1,mtQ(fs.slice(0,4),r));
+qs.fs=fs;return qs}
+function buildP(){const r=rg(Date.now()&0xfffff),ids=S.wrong.filter((x,i,a)=>a.indexOf(x)===i).slice(-5);while(ids.length<5){const k=r()*F.length|0;if(!ids.includes(k))ids.push(k)}return ids.map(id=>qOf(id,r()*3|0,1,r))}
 /* home */
-function home(){
-const lv=[...LV].reverse().find(l=>S.xp>=l[0]),nx=LV.find(l=>l[0]>lv[0]),pct=nx?(S.xp-lv[0])/(nx[0]-lv[0])*100:100;
-let i=0,cur=flat.findIndex((_,k)=>!S.done.includes(k));
-let h=`<div class="top"><div class="logo">ARCANA</div><div class="chips"><span class="chip">🔥 ${S.streak}</span><span class="chip">⭐ ${S.xp}</span><button class="ic" onclick="settings()" aria-label="Settings">⚙️</button></div></div>
-<div class="rank">Rank: <b>${lv[1]}</b>${nx?` · ${nx[0]-S.xp} XP to ${nx[1]}`:""}<div class="rb"><i style="width:${pct}%"></i></div></div>`;
-UNITS.forEach((u,ui)=>{const hu=HUE[ui%3];h+=`<div class="unit" style="--h:${hu}"><small>UNIT ${ui+1}</small><div>${u.t}</div></div><div class="path">`;
-u.l.forEach(l=>{const done=S.done.includes(i),open=i===0||S.done.includes(i-1),c=i===cur;
-h+=`<div class="ln" style="--h:${hu};transform:translateX(${Math.round(Math.sin(i*1.2)*52)}px);animation-delay:${i*.06}s">${c?'<div class="go">START</div>':""}<button class="node ${done?"done":open?"":"lock"} ${c?"cur":""}" ${open||done?`onclick="start(${i})"`:"disabled"}>${done?"✓":open?l.e:"🔒"}</button><div class="lbl">${l.n}</div></div>`;i++});h+=`</div>`});
-$.innerHTML=h}
+function home(){G=null;rollover();
+const lv=LV[rk(S.xp)],nx=LV[rk(S.xp)+1],pct=nx?(S.xp-lv[0])/(nx[0]-lv[0])*100:100,cur=LES.findIndex((_,k)=>!S.done.includes(k));
+const ios=/iPhone|iPad/.test(navigator.userAgent||"")&&!navigator.standalone&&!S.nb,np=new Set(S.wrong).size;
+let h=`<div class="top"><div class="logo">ARCANA</div><div class="chips"><span class="chip">🔥${cs()}</span><span class="chip">❤️${S.hearts}</span><span class="chip">⭐${S.xp}</span><button class="ic" onclick="settings()" aria-label="Settings">⚙️</button></div></div>
+<div class="rank">Rank: <b>${lv[1]}</b>${nx?` · ${nx[0]-S.xp} XP to ${nx[1]}`:""}<div class="rb"><i style="width:${pct}%"></i></div></div>
+<div class="row2"><button class="qa" onclick="quests()">🎯 Quests</button><button class="qa" onclick="badges()">🏅 Badges</button><button class="qa" onclick="start(-1,'practice')">🔁 Practice${np?" ("+np+")":""}</button></div>
+<div class="row2"><button class="qa" onclick="lightning()">⚡ Blitz</button><button class="qa" onclick="memory()">🧠 Memory</button><button class="qa" onclick="grimoire()">📖 Book</button><button class="qa" onclick="stats()">📊 Stats</button></div>${ios?`<div class="cd" style="margin-top:14px;font-size:13px">📲 For reminders and full-screen: tap Share → <b>Add to Home Screen</b>, then open Arcana from the icon. <button class="help" style="display:inline;margin:0 0 0 6px" onclick="S.nb=1;save();home()">Dismiss</button></div>`:""}`;
+let last=-1;
+LES.forEach((l,i)=>{const hu=l.t*36;
+if(l.u!==last){if(last>=0)h+=`</div>`;last=l.u;h+=`<div class="unit" style="--h:${hu}"><small>UNIT ${l.u+1} · LEVEL ${RN[l.lv]} · ${S.done.filter(d=>LES[d]&&LES[d].u===l.u).length}/${PER}</small><div>${TP[l.t][1]} ${TP[l.t][0]}</div></div><div class="path">`}
+const done=S.done.includes(i),open=i===0||S.done.includes(i-1),c=i===cur;
+h+=`<div class="ln" style="--h:${hu};left:${Math.round(Math.sin(l.l*1.2)*52)}px">${c?'<div class="go">START</div>':""}<button class="node ${done?"done":open?"":"lock"} ${c?"cur":""}" ${open||done?`onclick="start(${i})"`:"disabled"}>${done?"✓":open?(l.boss?"👑":TP[l.t][1]):"🔒"}</button><div class="lbl">${l.boss?"Boss":l.l+1}</div></div>`});
+$.innerHTML=h+`</div>`;const e=document.querySelector(".cur");if(e)e.scrollIntoView({block:"center"})}
+function nohearts(){const n=new Date(),m=new Date(n);m.setHours(24,0,0,0);const t=Math.ceil((m-n)/6e4);
+const d=modal(`<div style="text-align:center"><div style="font-size:56px">💔</div><h2>Out of hearts</h2><p class="sub">Hearts refill to 5 at midnight (in ${t/60|0}h ${t%60}m). Or practice now to win one back!</p><button class="btn" id="pr">🔁 PRACTICE FOR A HEART</button></div>`);
+d.querySelector("#pr").onclick=()=>{d.remove();start(-1,"practice")}}
 /* lesson */
-function start(i){sfx.tap();L={i,k:0,hearts:5,ok:0,sel:null,checked:false,qs:[...flat[i].q]};show(true)}
+function start(i,mode="lesson",skip){rollover();if(mode==="lesson"&&S.hearts<=0)return nohearts();sfx.tap();if(mode==="lesson"&&!skip&&!S.tries[i]&&!LES[i].boss)return studyScr(i);
+const qs=mode==="practice"?buildP():build(i);if(mode==="lesson"){S.tries[i]=(S.tries[i]||0)+1;save()}
+G={i,mode,qs,k:0,ok:0,miss:0,help:0,combo:0,best:0,sel:null,checked:false,res:null,xp:0,m:null,gain:0,r0:rk(S.xp)};show(true)}
 function show(anim,hit){
-const q=L.qs[L.k];
-let h=`<div class="qhead"><button class="x" onclick="home()">✕</button><div class="bar"><i style="width:${L.k/L.qs.length*100}%"></i></div><b class="hp ${hit?"hit":""}">❤️ ${L.hearts}</b></div><div class="${anim?"in":""}"><p class="q">${q[0]}</p>`;
-q[1].forEach((o,j)=>{let c="opt";if(L.checked){if(j===q[2])c+=" ok";else if(j===L.sel)c+=" no"}else if(j===L.sel)c+=" sel";
-h+=`<button class="${c}" ${L.checked?"disabled":""} onclick="pick(${j})"><span>${"ABCD"[j]}</span>${o}</button>`});
-h+=`</div><div class="dock ${L.checked?(L.sel===q[2]?"ok":"no"):""}"><div>`;
-if(L.checked){const r=L.sel===q[2];h+=`<b>${r?"✨ Correct! +10 XP":"Not quite…"}</b><p>${q[3]}</p><button class="btn" onclick="next()">CONTINUE</button>`}
-else h+=`<button class="btn" ${L.sel===null?"disabled":""} onclick="check()">CHECK</button>`;
+const q=G.qs[G.k],mt=q.k==="mt",ck=G.checked;
+let h=`<div class="qhead"><button class="x" onclick="quit()">✕</button><div class="bar"><i style="width:${G.k/G.qs.length*100}%;--f:${(anim?Math.max(0,G.k-1):G.k)/G.qs.length*100}%"></i></div>${G.combo>=3?`<span class="chip">🔥x${G.combo}</span>`:""}<b class="hp ${hit?"hit":""}">❤️ ${S.hearts}</b></div><div class="${anim?"in":""}">`;
+if(!mt){h+=`<p class="q">${q.p}</p>`;q.o.forEach((o,j)=>{let c="opt";if(ck){if(j===q.a)c+=" ok";else if(j===G.sel&&G.res==="no")c+=" no"}else if(j===G.sel)c+=" sel";h+=`<button class="${c}" ${ck?"disabled":""} onclick="pick(${j})"><span>${"ABCD"[j]}</span>${o}</button>`})}
+else{const m=G.m||(G.m={sel:null,done:[],fl:null,hit:0});h+=`<p class="q">Match each term to its meaning</p><div class="mt"><div>`;
+q.t.forEach(id=>{const dn=m.done.includes(id);h+=`<button class="opt ${dn?"ok":m.sel===id?"sel":m.fl&&m.fl[0]===id?"no":""}" ${dn||ck?"disabled":""} onclick="mp(${id},0)">${F[id].term}</button>`});h+=`</div><div>`;
+q.d.forEach(id=>{const dn=m.done.includes(id);h+=`<button class="opt ${dn?"ok":m.fl&&m.fl[1]===id?"no":""}" ${dn||ck?"disabled":""} onclick="mp(${id},1)">${F[id].def}</button>`});h+=`</div></div>`}
+const dc=ck?(G.res==="ok"?"ok":G.res==="no"?"no":"hl"):"";
+h+=`</div><div class="dock ${dc}">${ck&&G.res==="ok"?`<i class="fx">+${G.gain} XP</i>`:""}<div>`;
+if(ck)h+=`<b>${G.res==="ok"?"✨ Correct! +"+G.gain+" XP":G.res==="no"?"Not quite…":"💡 No worries — now you know!"}</b><p>${q.e}</p><div class="nr"><button class="qm" onclick="more()" aria-label="Explain more">?</button><button class="btn" onclick="next()">NEXT</button></div>`;
+else{if(!mt)h+=`<button class="btn" ${G.sel===null?"disabled":""} onclick="check()">CHECK</button>`;if(G.help<3)h+=`<button class="help" onclick="helpMe()">💡 Help me — I don’t know (${3-G.help} left)</button>`}
 $.innerHTML=h+`</div></div>`}
-function pick(j){sfx.tap();vib(8);L.sel=j;show(false)}
-function check(){const q=L.qs[L.k],r=L.sel===q[2];L.checked=true;if(r){L.ok++;S.xp+=10;sfx.ok();vib(15)}else{L.hearts--;sfx.no();vib([60,40,60])}save();show(false,!r)}
-function next(){sfx.tap();if(L.hearts<=0)return end(false);L.k++;L.sel=null;L.checked=false;if(L.k>=L.qs.length)return end(true);show(true)}
+function award(f){G.combo++;G.best=Math.max(G.best,G.combo);G.ok++;S.ok++;S.tot++;S.bc=Math.max(S.bc,G.combo);S.q.ok++;if(G.mode==="practice")S.wrong=S.wrong.filter(x=>![].concat(f).includes(x));see(f);G.gain=(G.mode==="practice"?5:10)+(G.combo>=3?5:0);addXp(G.gain)}
+function miss(f){G.combo=0;G.miss++;S.tot++;see(f);S.wrong.push(f);if(S.wrong.length>30)S.wrong.shift();if(G.mode==="lesson")S.hearts=Math.max(0,S.hearts-1)}
+function pick(j){if(G.checked)return;sfx.tap();vib(8);G.sel=j;show(false)}
+function check(){const q=G.qs[G.k],r=G.sel===q.a;G.checked=true;G.res=r?"ok":"no";if(r){award(q.f);sfx.ok(G.combo);vib(15)}else{miss(q.f);sfx.no();vib([60,40,60])}save();show(false,!r&&G.mode==="lesson")}
+function helpMe(){if(G.checked)return;if(G.help>=3)return toast("No more hints this lesson");const q=G.qs[G.k];see(q.k==="mt"?q.ids:q.f);G.help++;S.helps++;S.wrong.push(q.f);G.combo=0;G.checked=true;G.res="help";if(!q.rq)G.qs.push({...q,rq:1});if(q.k==="mt")G.m.done=[...q.ids];save();sfx.tap();show(false)}
+function mp(id,side){if(G.checked)return;const m=G.m;m.fl=null;let bad=0;
+if(!side){m.sel=id;sfx.tap()}
+else if(m.sel!==null){if(m.sel===id){m.done.push(id);m.sel=null;sfx.ok(m.done.length);vib(10)}else{m.fl=[m.sel,id];if(!m.hit){m.hit=1;miss(m.sel);bad=1}m.sel=null;sfx.no();vib(40)}}
+if(m.done.length===4){G.checked=true;see(G.qs[G.k].ids);G.res=m.hit?"no":"ok";if(!m.hit){award(G.qs[G.k].ids);sfx.win()}}
+save();show(false,bad&&G.mode==="lesson")}
+function next(){sfx.tap();if(G.mode==="lesson"&&S.hearts<=0)return end(false);G.k++;G.sel=null;G.checked=false;G.res=null;G.m=null;if(G.k>=G.qs.length)return end(true);show(true)}
+function touch(){const d=day();if(S.last!==d){const y=dk(new Date(Date.now()-864e5));S.streak=S.last===y?S.streak+1:1;S.last=d;S.bs=Math.max(S.bs,S.streak)}syncSub()}
 function end(win){
-if(win){if(!S.done.includes(L.i))S.done.push(L.i);S.xp+=20;const d=day();if(S.last!==d){const y=dk(new Date(Date.now()-864e5));S.streak=S.last===y?S.streak+1:1;S.last=d}save();syncSub();sfx.win();confetti();vib([40,30,40,30,90])}else sfx.lose();
-const nx=win&&L.i+1<flat.length;
-$.innerHTML=`<div class="center"><div class="big">${win?"🔮":"💔"}</div><h1>${win?"Lesson complete!":"Out of hearts"}</h1><p class="sub">${win?"Your mind is sharpening.":"Review and try again. Mastery takes practice."}</p>
-<div class="stats"><div>⭐ ${win?L.ok*10+20:L.ok*10}<small>XP</small></div><div>🎯 ${Math.round(L.ok/L.qs.length*100)}%<small>ACCURACY</small></div><div>🔥 ${S.streak}<small>STREAK</small></div></div>
-${nx?`<button class="btn" onclick="start(${L.i+1})">NEXT LESSON</button><div style="height:12px"></div>`:""}<button class="btn" style="${nx?"background:#2a2540;box-shadow:0 5px 0 #1a1630":""}" onclick="${win?"home()":`start(${L.i})`}">${win?"BACK TO PATH":"TRY AGAIN"}</button></div>`}
+const pr=G.mode==="practice";let ex="";
+if(win){
+if(pr){if(S.hearts<5&&S.q.ph<3){S.hearts++;S.q.ph++;ex=`❤️ +1 heart won back (${S.q.ph}/3 today)`}else if(S.hearts<5)ex="Daily heart limit reached";addXp(10)}
+else{const L=LES[G.i],first=!S.done.includes(G.i),perf=!G.miss&&!G.help;if(first)S.done.push(G.i);S.les++;S.q.les++;
+addXp((first?20:5)+(perf?(first?10:3):0)+(L.boss&&first?30:0));
+if(perf){S.perf++;ex="💎 Flawless!"}if(L.boss&&first){S.boss++;ex+=" 👑 Boss bonus +30 XP"}if(!first)ex+=" Replay: reduced XP"}
+touch();save();sfx.win();confetti();vib([40,30,40,30,90]);if(rk(S.xp)>G.r0)setTimeout(()=>toast("🎩 New rank: "+LV[rk(S.xp)][1]+"!"),600);setTimeout(chk,1200)}
+else{sfx.lose();save()}
+const nxt=win&&!pr&&G.i+1<LES.length&&S.hearts>0;
+$.innerHTML=`<div class="center"><div class="big">${win?(pr?"🔁":"🔮"):"💔"}</div><h1>${win?"Lesson complete!":"Out of hearts"}</h1><p class="sub">${win?"Your mind is sharpening.":"Practice to win a heart, or come back at midnight."}</p><p class="sub" style="color:var(--gold);font-weight:800">${ex}</p>
+<div class="stats"><div>⭐ ${G.xp}<small>XP</small></div><div>🎯 ${Math.round(G.ok/Math.max(1,G.ok+G.miss)*100)}%<small>ACCURACY</small></div><div>❤️ ${S.hearts}<small>HEARTS</small></div></div>
+${nxt?`<button class="btn" onclick="start(${G.i+1})">NEXT LESSON</button><div style="height:12px"></div>`:""}${!win?`<button class="btn" onclick="start(-1,'practice')">🔁 PRACTICE FOR A HEART</button><div style="height:12px"></div>`:""}<button class="btn" style="${nxt||!win?"background:#2a2540;box-shadow:0 5px 0 #1a1630":""}" onclick="home()">BACK TO PATH</button></div>`}
+/* quests & badges */
+const QS=[["Earn 50 XP","xp",50],["Finish 2 lessons","les",2],["Answer 10 correctly","ok",10]];
+function quests(){const q=S.q;let h=`<h2>Daily Quests</h2><p class="sub">Reset at midnight</p>`;
+QS.forEach((x,i)=>{const v=Math.min(q[x[1]],x[2]),dn=v>=x[2];h+=`<div class="row"><div>${x[0]}<div class="rb" style="width:150px"><i style="width:${v/x[2]*100}%"></i></div></div>${q.c[i]?"✅":dn?`<button class="qa" style="flex:none;width:90px" onclick="claim(${i})">+25 XP</button>`:`<small>${v}/${x[2]}</small>`}</div>`});modal(h)}
+function claim(i){if(S.q.c[i])return;S.q.c[i]=1;S.xp+=25;save();sfx.win();confetti();document.querySelector(".ov").remove();quests()}
+const BD=[["first","🌱","First Lesson","Finish a lesson",s=>s.done.length>=1],["s3","🔥","On Fire","3-day streak",s=>s.streak>=3],["s7","⚡","Unstoppable","7-day streak",s=>s.streak>=7],["ok","🎯","Sharp Mind","100 correct answers",s=>s.ok>=100],["perf","💎","Flawless","A perfect lesson",s=>s.perf>=1],["boss","👑","Boss Slayer","Beat a boss lesson",s=>s.boss>=1],["help","🤝","Honest Learner","Use Help me 5 times",s=>s.helps>=5],["adept","🎩","Adept","Reach 150 XP",s=>s.xp>=150],["l50","📚","Scholar","Finish 50 lessons",s=>s.done.length>=50],["lt","⚡","Quick Mind","Score 10 in Blitz",s=>s.hi>=10],["mem","🧠","Palace Builder","Memory level 5",s=>s.mem>=7],["lib","📖","Collector","Discover 50 concepts",s=>s.seen.length>=50]];
+function chk(){BD.forEach(b=>{if(!S.bd.includes(b[0])&&b[4](S)){S.bd.push(b[0]);toast(`${b[1]} Badge: ${b[2]}!`);sfx.win()}});save()}
+function badges(){modal(`<h2>Badges ${S.bd.length}/${BD.length}</h2>`+BD.map(b=>{const u=S.bd.includes(b[0]);return`<div class="row" style="opacity:${u?1:.4}"><div>${b[1]} <b>${b[2]}</b><small>${b[3]}</small></div>${u?"✅":"🔒"}</div>`}).join(""))}
+
+function cs(){const y=dk(new Date(Date.now()-864e5));return S.last===day()||S.last===y?S.streak:0}
+function see(f){[].concat(f).forEach(id=>{if(id!=null&&!S.seen.includes(id))S.seen.push(id)})}
+function quit(){if(confirm("Quit this lesson? Your progress in it will be lost."))home()}
+function studyScr(i){const fs=build(i).fs.slice(0,4);see(fs);save();
+$.innerHTML=`<div class="qhead"><button class="x" onclick="home()">✕</button><div class="bar"><i style="width:0"></i></div></div><h1 style="font-size:24px;margin:0 0 4px">📖 Quick study</h1><p class="sub">Read these first — then you’ll be quizzed.</p>`+fs.map(id=>`<div class="cd in"><b>${F[id].term}</b><div style="color:var(--muted);font-size:14px;margin-top:4px">${F[id].def}</div></div>`).join("")+`<div class="dock"><div><button class="btn" onclick="start(${i},'lesson',1)">START QUIZ</button></div></div>`}
+/* blitz */
+let LG=null;
+function lightning(){sfx.tap();LG={t:45,sc:0,cb:0,r:rg(Date.now()&0xffffff)};ltq();LG.iv=setInterval(()=>{if(!LG)return;LG.t--;const b=document.getElementById("ltb");if(b)b.style.width=LG.t/45*100+"%";if(LG.t<=0)ltEnd()},1000)}
+function ltq(){const r=LG.r;LG.q=qOf(r()*F.length|0,r()*3|0,1,r);ltDraw()}
+function ltDraw(){const q=LG.q;$.innerHTML=`<div class="qhead"><button class="x" onclick="ltStop()">✕</button><div class="bar"><i id="ltb" style="width:${LG.t/45*100}%;transition:width 1s linear"></i></div><b>⚡ ${LG.sc}</b></div><div><p class="q">${q.p}</p>`+q.o.map((o,j)=>`<button class="opt" onclick="ltA(${j})"><span>${"ABCD"[j]}</span>${o}</button>`).join("")+`</div>`}
+function ltA(j){if(!LG)return;if(j===LG.q.a){LG.sc++;LG.cb++;sfx.ok(LG.cb)}else{LG.cb=0;LG.t=Math.max(0,LG.t-3);sfx.no();vib(40);S.wrong.push(LG.q.f)}if(LG.t<=0)return ltEnd();ltq()}
+function ltStop(){if(LG)clearInterval(LG.iv);LG=null;home()}
+function ltEnd(){clearInterval(LG.iv);const sc=LG.sc,rec=sc>S.hi,xp=Math.min(sc*2,40);if(rec)S.hi=sc;addXp(xp);touch();save();sfx.win();if(rec&&sc>0)confetti();LG=null;chk();
+$.innerHTML=`<div class="center"><div class="big">⚡</div><h1>${sc} correct!</h1><p class="sub">${rec&&sc>0?"🏆 New personal best!":"Best: "+S.hi}</p><p class="sub" style="color:var(--gold);font-weight:800">+${xp} XP</p><div style="height:20px"></div><button class="btn" onclick="lightning()">PLAY AGAIN</button><div style="height:12px"></div><button class="btn" style="background:#2a2540;box-shadow:0 5px 0 #1a1630" onclick="home()">BACK TO PATH</button></div>`}
+/* memory */
+const EM=["🦊","🌙","🔑","🎩","🕯️","🃏","🦉","🔔","🌹","⚓","🧿","🪞"];let MG=null;
+function memory(n){if(MG)clearInterval(MG.iv);n=n||Math.max(3,Math.min(S.mem+1,10));MG={n,seq:shuf(EM,Math.random).slice(0,n),pick:[],i:0,grid:shuf(EM,Math.random)};sfx.tap();const m=MG;
+const draw=()=>{if(m.i>=m.n){clearInterval(m.iv);return memDraw()}$.innerHTML=`<div class="qhead"><button class="x" onclick="memStop()">✕</button><div class="bar"><i style="width:${m.i/m.n*100}%"></i></div></div><div class="center"><p class="sub">Memorize the order · Level ${m.n-2}</p><div class="big" style="animation:pop .5s both">${m.seq[m.i]}</div><p class="sub">${m.i+1} / ${m.n}</p></div>`;sfx.tap();m.i++};draw();m.iv=setInterval(draw,1100)}
+function memStop(){if(MG)clearInterval(MG.iv);MG=null;home()}
+function memDraw(){const m=MG;$.innerHTML=`<div class="qhead"><button class="x" onclick="memStop()">✕</button><div class="bar"><i style="width:${m.pick.length/m.n*100}%"></i></div></div><p class="q">Tap them in the same order</p><div class="mg">`+m.grid.map(e=>`<button class="opt" ${m.pick.includes(e)?"disabled":""} onclick="memTap('${e}')">${e}</button>`).join("")+`</div>`}
+function memTap(e){const m=MG;if(!m)return;if(e===m.seq[m.pick.length]){m.pick.push(e);sfx.ok(m.pick.length);if(m.pick.length===m.n)return memEnd(true);memDraw()}else{sfx.no();memEnd(false)}}
+function memEnd(win){const m=MG;clearInterval(m.iv);let xp=0;if(win){xp=m.n>S.mem?m.n*4:2;S.mem=Math.max(S.mem,m.n);addXp(xp);touch();sfx.win();confetti()}else sfx.lose();save();chk();
+$.innerHTML=`<div class="center"><div class="big">${win?"🧠":"💫"}</div><h1>${win?"Perfect recall!":"Not quite"}</h1><p class="sub">${win?"+"+xp+" XP":"The order was:"}</p><div style="font-size:34px;margin:10px 0">${win?"":m.seq.join(" ")}</div><div style="height:12px"></div><button class="btn" onclick="memory(${win&&m.n<10?m.n+1:m.n})">${win&&m.n<10?"NEXT LEVEL":"TRY AGAIN"}</button><div style="height:12px"></div><button class="btn" style="background:#2a2540;box-shadow:0 5px 0 #1a1630" onclick="home()">BACK TO PATH</button></div>`}
+/* stats & book */
+function stats(){const days=[...Array(7)].map((_,k)=>{const d=new Date(Date.now()-(6-k)*864e5);return[dk(d),"SMTWTFS"[d.getDay()]]}),vals=days.map(d=>S.hist[d[0]]||0),mx=Math.max(1,...vals);
+modal(`<h2>📊 Your stats</h2><div class="bars">${days.map((d,k)=>`<div><i style="height:${Math.round(vals[k]/mx*80)}px"></i><small>${d[1]}</small><small>${vals[k]}</small></div>`).join("")}</div>`+[["Lessons completed",S.done.length+" / "+LES.length],["Concepts discovered",S.seen.length+" / "+F.length],["Accuracy",S.tot?Math.min(100,Math.round(S.ok/S.tot*100))+"%":"–"],["Best combo","x"+S.bc],["Best streak",S.bs+" days"],["Blitz best",S.hi],["Memory best",S.mem?"Level "+(S.mem-2):"–"]].map(x=>`<div class="row"><div>${x[0]}</div><b>${x[1]}</b></div>`).join(""))}
+function grimoire(){let h=`<h2>📖 Grimoire ${S.seen.length}/${F.length}</h2><p class="sub">Concepts you’ve discovered</p>`;
+TP.forEach((t,ti)=>{h+=`<div class="rank" style="margin-top:14px"><b>${t[1]} ${t[0]}</b></div>`;F.forEach((f,id)=>{if(f.t!==ti)return;const k=S.seen.includes(id);h+=`<div class="cd" style="opacity:${k?1:.45}">${k?`<b>${f.term}</b><div style="color:var(--muted);font-size:13px;margin-top:3px">${f.def}</div>`:"🔒 ???"}</div>`})});modal(h)}
+if("serviceWorker"in navigator){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had)toast("✨ Updated! Reopen the app for the new version")})}
 /* settings & reminders */
 function settings(){
 const d=document.createElement("div");d.className="ov";d.onclick=e=>{if(e.target===d)d.remove()};
 d.innerHTML=`<div class="sheet"><h2>Settings</h2>
-<div class="row"><div>Sound effects</div><input class="sw" type="checkbox" id="s1" ${S.snd?"checked":""}></div>
+<div class="row"><div>Sound effects<small>iPhone: turn off Silent mode</small></div><input class="sw" type="checkbox" id="s1" ${S.snd?"checked":""}></div>
 <div class="row"><div>Daily reminder<small>Nudge me to practice</small></div><input class="sw" type="checkbox" id="s2" ${S.rem?"checked":""}></div>
 <div class="row"><div>Reminder time</div><input type="time" id="s3" value="${S.remTime}"></div>
 <div style="text-align:center"><button class="link" id="s4">Reset progress</button></div></div>`;
@@ -188,7 +298,7 @@ document.body.appendChild(d);
 d.querySelector("#s1").onchange=e=>{S.snd=e.target.checked;save();sfx.tap()};
 d.querySelector("#s2").onchange=async e=>{if(e.target.checked){const ok=await enableRem();e.target.checked=ok;S.rem=ok;if(ok)notify("Reminders on 🔮","I’ll nudge you to keep your streak alive.")}else S.rem=false;save();postRem()};
 d.querySelector("#s3").onchange=e=>{S.remTime=e.target.value||"19:00";S.notified="";save();postRem()};
-d.querySelector("#s4").onclick=()=>{if(confirm("Reset all progress?")){S={...S,xp:0,done:[],streak:0,last:""};save();d.remove();home()}}}
+d.querySelector("#s4").onclick=async()=>{if(confirm("Reset all progress?")){S.rem=false;await syncSub();try{localStorage.removeItem("arcana")}catch(e){}location.reload()}}}
 async function enableRem(){
 if(!("Notification" in window)||!("PushManager" in window)){alert("Push isn’t available here. On iPhone: Share → Add to Home Screen, then open Arcana from the icon and try again.");return false}
 if(await Notification.requestPermission()!=="granted")return false;
@@ -201,7 +311,30 @@ await fetch("/api/subscribe",{method:"POST",headers:{"Content-Type":"application
 async function notify(t,b){try{const r=await navigator.serviceWorker.getRegistration();const o={body:b,icon:"icon-192.png",badge:"icon-192.png",tag:"daily"};r?r.showNotification(t,o):new Notification(t,o)}catch(e){}}
 function postRem(){syncSub()}
 if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").then(()=>setTimeout(postRem,1500)).catch(()=>{}));
+
+setInterval(()=>{if(rollover()&&!G)home()},30000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&rollover()&&!G)home()});
 home();
+/* explain + translate */
+const FI=`Esitystapa|Rehellinen kehystys|Luottamussuhde|Itsevarmuus|Katsojan huomioiminen|Harjoittelu|Uteliaisuus|Kärsivällisyys|Suostumus|Nöyryys|Barnum-väite|Sateenkaaritemppu|Haulikkotekniikka|Kalastelu|Kuuma lukeminen|Haalea lukeminen|Subjektiivinen validointi|Vahvistusharha|Avoin kysymys|Käänne|Perustaso|Signaaliryhmä|Peilaus|Mikroilme|Pupillien laajeneminen|Katseen suunta|Itsensä koskettaminen|Asennon muutos|Ideomotorinen ilmiö|Asiayhteys|Kaksoistulkintatemppu|Pakottaminen|Ankkurointi|Virittäminen|Lukuharha|Vastavuoroisuus|Sosiaalinen todiste|Niukkuus|Jalka oven väliin -tekniikka|Valinnan illuusio|Paikkamuistitekniikka|Muistipalatsi|Naulajärjestelmä|Ryhmittely|Visualisointi|Assosiaatio|Muistisääntö|Hajautettu kertaus|Major-järjestelmä|Tarinaketju|Harhautus|Ajallinen harhautus|Rentoutumishetki|Luonnollinen toiminta|Tarkkaavaisuus|Tarkkaamattomuussokeus|Muutossokeus|Katsekontakti|Puhuttu kysymys|Tempo|Juttelu|Ehdotus|Ennakko-oletus|Moniselitteisyys|Tahdistus ja johdatus|Upotettu käsky|Viittaus aiempaan|Tauko|Metafora|Kolmen sääntö|Jälkiviisausharha|Valikoiva muisti|Harhainen korrelaatio|Auktoriteettiharha|Pareidolia|Saatavuusharha|Itsepalveleva harha|Taajuusharha|Pelurin harhaluulo|Primaarisuusefekti|Aloitus|Huipennus|Vapaaehtoinen|Paljastus|Lavakarisma|Lavalla liikkuminen|Esityksen rytmi|Käsikirjoitus|Harjoitukset|Yleisön lukeminen|Kirjatesti|Lappulukeminen|Ennustus|Piirroksen kopiointi|Ajatustenluku|Lihasluku|Psykometria|Telekineesi|Seanssi|Lusikan taivutus`.split("|");
+const XM=`The same trick feels dull or magical depending on the frame. A story about a lost memory beats "pick a card".|Say it is entertainment, not real powers. People enjoy mystery more when you are not lying to them.|People open up to someone they like. A smile, their name and a relaxed tone make a volunteer cooperative.|Act sure and the audience relaxes and follows. Hesitation makes even simple things look suspicious.|A volunteer should leave feeling great. Jokes at their expense break trust with everyone watching.|Say the lines aloud many times. Smooth timing comes from repetition, not silent reading.|Keep wondering why people choose what they do. That interest feeds new ideas and better readings.|Let the build-up breathe. A reveal lands harder when the audience has had time to lean in.|Always ask before touching, singling out or embarrassing someone. Comfortable volunteers are better volunteers.|Everyone misses sometimes. Laughing at your own miss shows confidence and wins the crowd.|"You sometimes doubt yourself" fits nearly everyone. People take such lines as personal because they want them to be true.|"You are outgoing, but also need quiet time" covers both sides. Whatever the person is, you were right.|Fire many guesses like "a name with J, a trip, an older relative". Keep what gets a reaction and drop the rest.|Ask "I sense a connection to travel?" and let them fill in the details. They give you the facts without noticing.|Secretly learning facts beforehand, for example from social media. Fake psychics do this, and it is deception.|Smart guesses from clothes, age, a ring or an accent. "Practical shoes, so you are on your feet a lot."|If a statement matters to you, your mind finds a way to make it fit. The meaning comes from you, not the words.|One lucky hit is remembered for years while ten misses vanish. That is why readings feel accurate.|"Tell me about your week" gets paragraphs, "Was it good?" gets one word. Open questions give you more to work with.|If you say "dog" and they shake their head, say "Not now, I mean a childhood pet." Keep moving, never argue.|Learn how someone acts when relaxed before judging changes. Fidgeting means nothing if they always fidget.|One crossed arm means little. Crossed arms plus a clenched jaw plus leaning back says more. Look for groups.|Friends often copy each other's posture without noticing. Doing it gently yourself can build rapport.|A flash of fear or anger can show for under half a second. It is real but hard to catch, and it does not prove lying.|Interest widens pupils, but so does dim light. Never read it without checking the lighting.|The idea that eyes going left means lying is a myth. Research shows it is not reliable.|Rubbing the neck or face can mean stress, or just an itch. Compare it with the baseline.|Leaning back suddenly after a question may signal unease. Only the change matters, not the posture itself.|Muscles move slightly without you meaning to, like a pendulum swinging. It makes muscle reading possible.|Crossed arms in a cold room just mean cold. Always ask what the situation is before reading a signal.|"Pick two cards, give me one." Whatever they choose, your wording makes it fit the plan.|The spectator feels they chose freely, but you guided them to the card you already knew.|Hear "was 200 euros" first and 100 feels cheap. The first number sets the scale.|Talk about the ocean first, and someone is more likely to say "blue" or "water" next.|Ask for a number from 1 to 10 and most say 7. Few pick 1 or 10.|Give a small gift and people feel they owe you. Free samples work this way.|A full restaurant looks better than an empty one. We copy the crowd when unsure.|"Only 3 left" makes the same item feel more valuable.|Ask for a tiny favor first. People who said yes once usually say yes to bigger ones.|"Left or right?" feels free, but both lead to your next step. The choice is only decoration.|Place each item at a spot on a route you know, like your front door or sofa. Walk it again in your mind to recall them.|Use a house you know well as the stage. Each room holds a few images, in order.|Learn fixed hooks like 1 = bun, 2 = shoe. Hang each new item on its hook to recall the order.|0407199 is hard, but 040 719 9 is easy. Smaller groups fit working memory better.|Strange, moving, loud images stick. Picture a giant cheese singing, not just "cheese".|Link new facts to ones you know. "Rapport" sounds like "report", so picture two people filing a report.|"Every Good Boy Does Fine" for music notes is a classic. Any trick that helps recall counts.|Review after 1 day, 3 days, a week. Each gap lets the memory strengthen before you forget.|1 = t/d, 2 = n, 3 = m and so on. Numbers become words you can picture.|Connect items in a chain: a dog drives a car into a lake. The story keeps the order for you.|Not hiding things, but leading attention. The audience looks where you want, so the key moment goes unseen.|Wait a bit after the key moment. When the effect shows later, no one links it to what you did.|Right after the big moment everyone relaxes, and small actions go unnoticed.|Do secret things the same way as normal ones. Tense hands draw eyes.|It is limited. Guide it on purpose, because people can only follow one thing at a time.|In the famous video, people counting passes miss a gorilla. Focus hides the obvious.|People miss a shirt colour change if a distraction happens at that moment. Brains do not store everything.|When you look at the audience, they look at you. Look at an object and they follow.|Asking "What is your name?" makes people think and look at you rather than your hands.|Rushed hands look suspicious. A calm, even speed makes key moments seem unimportant.|The script you speak while performing. It gives meaning, hides pauses and guides thinking.|"You might notice your hand feeling heavy." Soft ideas are accepted more easily than commands.|"When you remember the name..." assumes they will. The listener goes along with the hidden assumption.|"Something with water" can be a lake, a bath or a glass. Loose words let the listener choose the match.|Say things true right now ("you are sitting, listening"), then add the idea you want. Truths build trust first.|"You can relax now" hidden mid-sentence with a slight tone change. It feels like their own thought.|Mention a joke from the start at the end. The echo makes the show feel planned and complete.|A short silence makes the next words matter more. It also gives people time to think.|"Memory is a garden" paints a picture. Images are easier to remember than facts.|Three examples feel complete and rhythmic. Two feel short, four feel long.|After a result, "I knew it" feels true. We rewrite what we remember believing.|People recall the correct guesses and forget the wrong ones, so a reading looks better afterward.|Believing full moons cause bad nights. We notice the matches and ignore the rest.|A person in a lab coat is believed more, even when wrong. Check evidence, not titles.|Seeing a face in a cloud or a power socket. Brains are tuned to find faces and patterns.|Plane crashes feel common because news shows them. Easy-to-recall events seem likely.|"I passed because I am smart, I failed because the test was unfair." We protect our ego.|Learn a new word and see it everywhere. It was always there, you just notice it now.|After five reds on roulette, black is not "due". Each spin is independent.|The first items in a list stick best. Put your key points early.|The first 30 seconds decide attention. Start with a strong line or a surprise.|Save the biggest effect for last. Ending weaker than you started leaves people disappointed.|Pick someone smiling and willing, not the one hiding. Thank them and let them sit down proud.|The moment of truth. Make it clear and slow enough that everyone understands what happened.|Stand tall, breathe, look at people. Calm energy is more watchable than loud energy.|Plan your steps so nobody's view is blocked. Know where you stand for each beat.|Mix big surprises with quiet moments, like music with loud and soft parts.|Write the words for each beat. It stops rambling and helps you improve line by line.|Run the whole routine, including mistakes. Practice until recovering feels normal.|Notice if they are laughing, bored or confused, and adapt. Shorten, slow down or add a joke.|A person picks a page and thinks of a word, and the performer names it. It works through a method plus good presentation.|Questions on folded paper get answered, often using subtle methods and cold reading skills.|A sealed envelope shows what the spectator will choose later. It works because the choice was guided.|The spectator draws in secret and the performer redraws it. Pure theatre of mind reading.|Mentalism's core idea: it looks like knowing thoughts, but it is performance, not real telepathy.|The performer holds a hand and feels tiny pushes to find a hidden object. It uses the ideomotor effect.|Holding a ring and telling its owner's story. It usually relies on cold reading and guesses.|Moving objects "with the mind", like a floating pen. It is theatre with props and misdirection.|A dark room, candles and a table. Fake mediums used it historically, and today it is a theatre piece.|A classic stunt where metal seems to bend by thought. It is a skill of timing, force and misdirection.`.split("|");
+const FT={};F.forEach((f,i)=>FT[f.term.toLowerCase()]=i);
+function more(){sfx.tap();const q=G.qs[G.k],ids=[].concat(q.k==="mt"?q.ids:q.f);
+modal(`<h2>❓ Explained</h2>`+ids.map(id=>`<div class="cd in"><b>${F[id].term}</b> <small style="color:var(--gold)">${FI[id]}</small><div style="color:var(--muted);font-size:14px;margin:4px 0">${F[id].def}.</div><div style="font-size:15px">${XM[id]}</div></div>`).join("")+`<p class="sub" style="font-size:12px">Tip: hold any word to see it in Finnish</p>`)}
+let LP={t:0,x:0,y:0,f:0},TRC={};try{TRC=JSON.parse(localStorage.getItem("arcana_tr")||"{}")}catch(e){}
+function wordAt(x,y){let n,o;if(document.caretPositionFromPoint){const p=document.caretPositionFromPoint(x,y);if(p){n=p.offsetNode;o=p.offset}}else if(document.caretRangeFromPoint){const r=document.caretRangeFromPoint(x,y);if(r){n=r.startContainer;o=r.startOffset}}
+if(!n||n.nodeType!==3)return null;const t=n.textContent,re=/[\p{L}’'-]/u;let a=Math.min(o,t.length-1);if(!re.test(t[a])&&a>0&&re.test(t[a-1]))a--;if(!re.test(t[a]))return null;let b=a;while(a>0&&re.test(t[a-1]))a--;while(b<t.length&&re.test(t[b]))b++;
+const g=document.createRange();g.setStart(n,a);g.setEnd(n,b);return{w:t.slice(a,b).replace(/^['’-]+|['’-]+$/g,""),r:g.getBoundingClientRect(),t,a,b}}
+function trShow(r,w,fi){document.querySelectorAll(".tr").forEach(e=>e.remove());const d=document.createElement("div");d.className="tr";d.innerHTML=`<small>${w}</small><b>${fi}</b>`;document.body.appendChild(d);const W=d.offsetWidth,x=Math.min(innerWidth-W-8,Math.max(8,r.left+r.width/2-W/2));d.style.left=x+"px";d.style.top=Math.max(8,r.top-d.offsetHeight-10)+"px";d.style.setProperty("--ax",(r.left+r.width/2-x)+"px");setTimeout(()=>d.remove(),3500);return d}
+async function trWord(h){const lo=h.t.toLowerCase();let ph=h.w,fi=null,bl=0;
+for(const k in FT){const i=lo.indexOf(k);if(i>=0&&h.a>=i&&h.b<=i+k.length&&k.length>bl){bl=k.length;ph=F[FT[k]].term;fi=FI[FT[k]]}}
+const d=trShow(h.r,ph,fi||"…");if(fi)return;const w=h.w.toLowerCase(),el=d.querySelector("b");if(TRC[w]){el.textContent=TRC[w];return}
+try{const j=await(await fetch("https://api.mymemory.translated.net/get?langpair=en|fi&q="+encodeURIComponent(w))).json(),t=j.responseData.translatedText||"";if(!t||/MYMEMORY|QUERY LENGTH/i.test(t))throw 0;TRC[w]=t.toLowerCase();try{localStorage.setItem("arcana_tr",JSON.stringify(TRC))}catch(e){}el.textContent=t.toLowerCase()}catch(e){el.textContent="(needs internet)"}}
+document.addEventListener("pointerdown",e=>{document.querySelectorAll(".tr").forEach(x=>x.remove());LP.f=0;clearTimeout(LP.t);LP.x=e.clientX;LP.y=e.clientY;LP.t=setTimeout(()=>{const h=wordAt(LP.x,LP.y);if(h&&h.w.length>1){LP.f=1;vib(15);sfx.tap();trWord(h)}},450)},true);
+["pointerup","pointercancel"].forEach(n=>document.addEventListener(n,()=>clearTimeout(LP.t),true));
+document.addEventListener("pointermove",e=>{if(Math.abs(e.clientX-LP.x)+Math.abs(e.clientY-LP.y)>12)clearTimeout(LP.t)},true);
+document.addEventListener("click",e=>{if(LP.f){LP.f=0;e.stopPropagation();e.preventDefault()}},true);
+document.addEventListener("contextmenu",e=>{if(e.target.closest&&e.target.closest("#app,.ov"))e.preventDefault()});
 </script>
 </body>
 </html>
