@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Arcana — Mentalist Academy</title>
+<meta name="theme-color" content="#0d0a1a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Arcana">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{--bg:#0d0a1a;--card:rgba(255,255,255,.06);--line:rgba(255,255,255,.12);--text:#f3f0ff;--muted:#a9a3c9;--a:#8f6bff;--b:#ff6bd6;--good:#3ecf8e;--bad:#ff5a6a;--gold:#ffc83d}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{min-height:100vh;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);overflow-x:hidden;background:radial-gradient(900px 500px at 80% -10%,#3a1d7a55,transparent),radial-gradient(700px 500px at -10% 40%,#7a1d6a40,transparent),var(--bg)}
+#stars{position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(1.5px 1.5px at 20px 30px,#fff,transparent),radial-gradient(1px 1px at 90px 120px,#cfc4ff,transparent),radial-gradient(1.5px 1.5px at 160px 60px,#fff,transparent),radial-gradient(1px 1px at 60px 180px,#ffd6f5,transparent);background-size:200px 200px;opacity:.5;animation:tw 4s ease-in-out infinite alternate}
+@keyframes tw{to{opacity:.15}}
+#app{position:relative;max-width:480px;margin:0 auto;padding:14px 16px 220px}
+.top{display:flex;justify-content:space-between;align-items:center}
+.logo{font-weight:900;letter-spacing:.28em;font-size:22px;background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 12px #8f6bff88)}
+.chips{display:flex;gap:8px;align-items:center}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:6px 11px;font-weight:800;font-size:14px;backdrop-filter:blur(8px)}
+.ic{background:var(--card);border:1px solid var(--line);color:var(--text);width:34px;height:34px;border-radius:50%;font-size:16px;cursor:pointer}
+.rank{margin:14px 0 0;color:var(--muted);font-size:13px}
+.rank b{color:var(--gold)}
+.rb{height:6px;background:var(--line);border-radius:9px;margin-top:6px;overflow:hidden}.rb i{display:block;height:100%;background:linear-gradient(90deg,var(--a),var(--b));border-radius:9px;transition:width .6s}
+.unit{margin:28px 0 10px;padding:14px 16px;border-radius:18px;background:linear-gradient(135deg,hsl(var(--h) 80% 55%),hsl(calc(var(--h) + 50) 80% 45%));box-shadow:0 10px 30px hsl(var(--h) 80% 40%/.35);animation:rise .5s both}
+.unit small{opacity:.85;letter-spacing:.12em;font-weight:700}.unit div{font-size:20px;font-weight:900}
+.path{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 0}
+.ln{display:flex;flex-direction:column;align-items:center;position:relative;animation:rise .5s both}
+.node{width:80px;height:80px;border-radius:50%;border:0;font-size:32px;cursor:pointer;color:#fff;background:linear-gradient(145deg,hsl(var(--h) 85% 62%),hsl(var(--h) 80% 45%));box-shadow:0 7px 0 hsl(var(--h) 70% 30%),0 0 24px hsl(var(--h) 90% 60%/.5);transition:transform .1s,box-shadow .1s;position:relative}
+.node:active{transform:translateY(5px);box-shadow:0 2px 0 hsl(var(--h) 70% 30%)}
+.node.done{background:linear-gradient(145deg,#ffd75e,#e8a200);box-shadow:0 7px 0 #a87400,0 0 22px #ffc83d66}
+.node.lock{background:#2a2540;box-shadow:0 7px 0 #1a1630;color:#6d6790;cursor:not-allowed}
+.node.cur::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:3px solid hsl(var(--h) 90% 70%);animation:ring 1.6s ease-out infinite}
+@keyframes ring{from{transform:scale(.9);opacity:1}to{transform:scale(1.35);opacity:0}}
+.go{position:absolute;top:-30px;background:#fff;color:#1d1a2b;font-weight:900;font-size:12px;padding:4px 10px;border-radius:10px;animation:bob 1s ease-in-out infinite}
+.go::after{content:"";position:absolute;bottom:-5px;left:50%;margin-left:-5px;border:5px solid transparent;border-top-color:#fff;border-bottom:0}
+@keyframes bob{50%{transform:translateY(-5px)}}
+.lbl{font-size:13px;font-weight:800;margin-top:10px;color:var(--muted)}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(.9)}50%{transform:scale(1.04)}100%{transform:scale(1)}}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+@keyframes up{from{transform:translateY(100%)}to{transform:none}}
+.qhead{display:flex;gap:12px;align-items:center;margin:6px 0 26px}
+.x{background:none;border:0;color:var(--muted);font-size:24px;cursor:pointer}
+.bar{height:14px;background:var(--line);border-radius:9px;flex:1;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--a),var(--b));border-radius:9px;transition:width .5s cubic-bezier(.3,1.4,.5,1)}
+.hp.hit{animation:shake .4s}
+.in{animation:rise .35s both}
+.q{font-size:22px;font-weight:900;margin:0 0 22px;line-height:1.3}
+.opt{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:var(--card);color:var(--text);border:2px solid var(--line);border-bottom-width:5px;border-radius:16px;padding:14px;margin-bottom:12px;font-size:16px;font-family:inherit;cursor:pointer;backdrop-filter:blur(8px);transition:transform .1s,border-color .15s}
+.opt:active{transform:scale(.98)}
+.opt span{width:28px;height:28px;border-radius:8px;border:2px solid var(--line);display:grid;place-items:center;font-size:13px;font-weight:800;flex:none}
+.in .opt{animation:rise .4s both}.in .opt:nth-child(2){animation-delay:.05s}.in .opt:nth-child(3){animation-delay:.1s}.in .opt:nth-child(4){animation-delay:.15s}
+.opt.sel{border-color:var(--a);background:#8f6bff22;box-shadow:0 0 20px #8f6bff44}
+.opt.ok{border-color:var(--good);background:#3ecf8e22;animation:pop .4s}
+.opt.no{border-color:var(--bad);background:#ff5a6a22;animation:shake .4s}
+.dock{position:fixed;left:0;right:0;bottom:0;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0));background:rgba(13,10,26,.9);backdrop-filter:blur(14px);border-top:1px solid var(--line)}
+.dock.ok{background:#0f2a22f0;animation:up .3s}.dock.no{background:#2e1119f0;animation:up .3s}
+.dock>div{max-width:480px;margin:auto}.dock b{font-size:18px}.dock.ok b{color:var(--good)}.dock.no b{color:var(--bad)}
+.dock p{margin:6px 0 14px;font-size:14px;color:var(--text);opacity:.9}
+.btn{display:block;width:100%;border:0;border-radius:16px;padding:16px;font-size:16px;font-weight:900;letter-spacing:.06em;color:#fff;background:linear-gradient(90deg,var(--a),var(--b));box-shadow:0 5px 0 #5a3fc0;cursor:pointer;font-family:inherit}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #5a3fc0}
+.btn:disabled{background:#2a2540;color:#6d6790;box-shadow:0 5px 0 #1a1630;cursor:not-allowed}
+.dock.ok .btn{background:var(--good);box-shadow:0 5px 0 #168458}.dock.no .btn{background:var(--bad);box-shadow:0 5px 0 #b02335}
+.center{text-align:center;padding-top:40px;animation:rise .5s both}
+.big{font-size:84px;animation:pop .8s both}
+.center h1{font-size:28px;margin:10px 0 4px}.sub{color:var(--muted);margin:0 0 6px}
+.stats{display:flex;gap:10px;margin:24px 0}
+.stats div{flex:1;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px 6px;font-weight:900;font-size:20px;animation:pop .5s both}
+.stats div:nth-child(2){animation-delay:.15s}.stats div:nth-child(3){animation-delay:.3s}
+.stats small{display:block;color:var(--muted);font-size:11px;font-weight:700;margin-top:4px}
+.conf{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:9}
+.conf i{position:absolute;top:-20px;width:9px;height:14px;background:hsl(var(--c) 90% 60%);animation:fall var(--d) var(--dl) ease-in forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(var(--r))}}
+.ov{position:fixed;inset:0;background:#000a;display:flex;align-items:flex-end;z-index:10;animation:rise .2s both}
+.sheet{background:#1a1530;width:100%;max-width:480px;margin:auto auto 0;border-radius:24px 24px 0 0;padding:22px 20px calc(22px + env(safe-area-inset-bottom,0));animation:up .3s}
+.sheet h2{margin:0 0 14px}
+.row{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-top:1px solid var(--line);gap:10px}
+.row small{display:block;color:var(--muted)}
+.sw{appearance:none;width:50px;height:30px;border-radius:99px;background:#3a3358;position:relative;cursor:pointer;transition:.2s;flex:none}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.2s}
+.sw:checked{background:var(--a)}.sw:checked::after{left:23px}
+input[type=time]{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:8px;font-size:16px;color-scheme:dark}
+.link{background:none;border:0;color:var(--muted);text-decoration:underline;font-size:13px;cursor:pointer;margin-top:10px}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div id="stars"></div>
+<div id="app"></div>
+<script>
+const T="True",F="False";
+const UNITS=[
+{t:"Foundations",l:[
+{n:"The Mindset",e:"🧠",q:[
+["Mentalism is best described as…",["Real telepathy","A performance art that creates the illusion of mind reading","Medical hypnosis","Pure sleight of hand"],1,"It’s theatre: psychology, showmanship and technique combined."],
+["Which skill matters most to a mentalist?",["Memorizing card decks","Guiding people’s attention and expectations","Speaking loudly","Wearing a dark suit"],1,"Controlling attention and expectation powers nearly every effect."],
+["A good mentalist should claim to have genuine psychic powers.",[T,F],1,"Honest framing (“this is an experiment in suggestion”) is more credible and more ethical."],
+["Presentation vs. method: which wins?",["Method only","Presentation matters as much as method","Neither matters","Only the prop"],1,"A clever method delivered flatly is forgettable."]]},
+{n:"Cold Reading",e:"🔮",q:[
+["The Barnum effect means people…",["Hate vague statements","Accept vague, general statements as personally accurate","Never trust strangers","Remember numbers better"],1,"Broad statements feel personal when we want them to."],
+["Which is the best Barnum-style line?",["Your cat is named Max","You sometimes doubt yourself, though others rarely see it","You were born on May 4","You own a red car"],1,"It fits almost everyone, so it almost always lands."],
+["Your richest source of cold-reading clues is…",["Observation: clothing, posture, reactions","Luck","Random guessing","Ignoring the person"],0,"Details like jewelry, age and body language narrow the guesses."],
+["A guess misses. What should you do?",["Insist you’re right","Reframe using their reaction and move on smoothly","Stop the show","Apologize repeatedly"],1,"Adapt in real time; misses are data."]]}]},
+{t:"Reading People",l:[
+{n:"Reactions",e:"👁️",q:[
+["Why observe a person’s baseline first?",["To know how they normally behave before drawing conclusions","To embarrass them","It’s not useful","To pick a volunteer"],0,"A change from baseline is meaningful; a habit is not."],
+["Crossed arms prove someone is lying.",[T,F],1,"Single cues are unreliable. Look for clusters of changes."],
+["Which question gives you the most information?",["Closed: “Is it a man?”","Open: “Tell me about someone important to you.”","Yes/no only","None"],1,"Open questions make people volunteer details."],
+["Treat micro-reactions as…",["Proof","Clues to test","Noise to ignore","Magic"],1,"Test a clue gently and watch the response."]]},
+{n:"Influence",e:"🎯",q:[
+["Asked to pick a number 1–10, people most often say…",["1","5","7","10"],2,"7 is the classic favorite, a psychological forcing tendency."],
+["Equivoque (magician’s choice) works because…",["Wording makes any choice lead to your intended outcome","It’s random","It needs a stooge","It’s hypnosis"],0,"The spectator feels free while every path fits your plan."],
+["Suggestion works best when it feels like…",["An order","The spectator’s own free decision","A threat","A trick"],1,"People resist commands but own their choices."],
+["Matching someone’s pace and tone builds…",["Rapport","Suspicion","Distance","Confusion"],0,"Mirroring pace makes people feel understood."]]}]},
+{t:"Memory & Stage",l:[
+{n:"Memory Palace",e:"🏛️",q:[
+["The method of loci stores information using…",["Rhyme only","Familiar places linked to vivid images","Repetition alone","Flashcards"],1,"Walk a known route and place images along it."],
+["The best memory images are…",["Plain and small","Vivid, absurd and emotional","Quiet","Abstract"],1,"Weird, bold images stick."],
+["In a peg system, “one = bun” is…",["A number-word association","A password","A cooking tip","Invalid"],0,"Pegs give each number a fixed hook for new items."],
+["To recall a list in order, you…",["Jump randomly","Walk the route in the same order","Skip the middle","Recite fast"],1,"The route preserves the sequence."]]},
+{n:"Showmanship",e:"🎭",q:[
+["Misdirection is…",["Hiding the stage","Steering attention away from the method","Lying about your name","Talking louder"],1,"Attention is the real prop."],
+["Why avoid repeating a trick for the same audience?",["It tires you","Repetition gives clues to the method","It’s illegal","Nobody cares"],1,"Variation keeps the method hidden."],
+["Which is ethical?",["Fake psychic claims for money","Giving medical or grief advice as a ‘psychic’","Clear entertainment framing","Targeting vulnerable people"],2,"Entertain, never exploit."],
+["A great ending should…",["Fade out","Deliver a clear moment of astonishment while respecting the spectator","Expose the method","Run long"],1,"End strong, kindly and clearly."]]}]}
+];
+
+const flat=UNITS.flatMap((u,ui)=>u.l.map(l=>({...l,ui})));
+const HUE=[265,325,195];
+const LV=[[0,"Novice"],[60,"Apprentice"],[150,"Adept"],[300,"Mentalist"],[500,"Grandmaster"]];
+let S={xp:0,done:[],streak:0,last:"",snd:true,rem:false,remTime:"19:00",notified:""};
+try{const r=localStorage.getItem("arcana");if(r)S={...S,...JSON.parse(r)}}catch(e){}
+const save=()=>{try{localStorage.setItem("arcana",JSON.stringify(S))}catch(e){}};
+const $=document.getElementById("app"),dk=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"),day=()=>dk(new Date());
+let L=null,AC;
+/* sound */
+function ac(){if(!AC)try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}if(AC&&AC.state==="suspended")AC.resume();return AC}
+function tn(f,t,d,ty="sine",v=.15){if(!S.snd)return;const a=ac();if(!a)return;const o=a.createOscillator(),g=a.createGain(),s=a.currentTime+t;o.type=ty;o.frequency.value=f;g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(v,s+.01);g.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(g);g.connect(a.destination);o.start(s);o.stop(s+d+.05)}
+const sfx={tap:()=>tn(520,0,.07,"triangle",.1),ok:()=>{tn(660,0,.12);tn(880,.09,.22)},no:()=>{tn(200,0,.18,"sawtooth",.08);tn(150,.12,.25,"sawtooth",.08)},win:()=>[523,659,784,1047,1319].forEach((f,i)=>tn(f,i*.1,.35,"triangle",.14)),lose:()=>[392,330,262].forEach((f,i)=>tn(f,i*.18,.4,"sine",.14))};
+const vib=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
+function confetti(){let h="";for(let i=0;i<40;i++)h+=`<i style="left:${Math.random()*100}%;--c:${Math.random()*360|0};--d:${1.8+Math.random()*1.6}s;--dl:${Math.random()*.5}s;--r:${Math.random()*720-360|0}deg"></i>`;const d=document.createElement("div");d.className="conf";d.innerHTML=h;document.body.appendChild(d);setTimeout(()=>d.remove(),4200)}
+/* home */
+function home(){
+const lv=[...LV].reverse().find(l=>S.xp>=l[0]),nx=LV.find(l=>l[0]>lv[0]),pct=nx?(S.xp-lv[0])/(nx[0]-lv[0])*100:100;
+let i=0,cur=flat.findIndex((_,k)=>!S.done.includes(k));
+let h=`<div class="top"><div class="logo">ARCANA</div><div class="chips"><span class="chip">🔥 ${S.streak}</span><span class="chip">⭐ ${S.xp}</span><button class="ic" onclick="settings()" aria-label="Settings">⚙️</button></div></div>
+<div class="rank">Rank: <b>${lv[1]}</b>${nx?` · ${nx[0]-S.xp} XP to ${nx[1]}`:""}<div class="rb"><i style="width:${pct}%"></i></div></div>`;
+UNITS.forEach((u,ui)=>{const hu=HUE[ui%3];h+=`<div class="unit" style="--h:${hu}"><small>UNIT ${ui+1}</small><div>${u.t}</div></div><div class="path">`;
+u.l.forEach(l=>{const done=S.done.includes(i),open=i===0||S.done.includes(i-1),c=i===cur;
+h+=`<div class="ln" style="--h:${hu};transform:translateX(${Math.round(Math.sin(i*1.2)*52)}px);animation-delay:${i*.06}s">${c?'<div class="go">START</div>':""}<button class="node ${done?"done":open?"":"lock"} ${c?"cur":""}" ${open||done?`onclick="start(${i})"`:"disabled"}>${done?"✓":open?l.e:"🔒"}</button><div class="lbl">${l.n}</div></div>`;i++});h+=`</div>`});
+$.innerHTML=h}
+/* lesson */
+function start(i){sfx.tap();L={i,k:0,hearts:5,ok:0,sel:null,checked:false,qs:[...flat[i].q]};show(true)}
+function show(anim,hit){
+const q=L.qs[L.k];
+let h=`<div class="qhead"><button class="x" onclick="home()">✕</button><div class="bar"><i style="width:${L.k/L.qs.length*100}%"></i></div><b class="hp ${hit?"hit":""}">❤️ ${L.hearts}</b></div><div class="${anim?"in":""}"><p class="q">${q[0]}</p>`;
+q[1].forEach((o,j)=>{let c="opt";if(L.checked){if(j===q[2])c+=" ok";else if(j===L.sel)c+=" no"}else if(j===L.sel)c+=" sel";
+h+=`<button class="${c}" ${L.checked?"disabled":""} onclick="pick(${j})"><span>${"ABCD"[j]}</span>${o}</button>`});
+h+=`</div><div class="dock ${L.checked?(L.sel===q[2]?"ok":"no"):""}"><div>`;
+if(L.checked){const r=L.sel===q[2];h+=`<b>${r?"✨ Correct! +10 XP":"Not quite…"}</b><p>${q[3]}</p><button class="btn" onclick="next()">CONTINUE</button>`}
+else h+=`<button class="btn" ${L.sel===null?"disabled":""} onclick="check()">CHECK</button>`;
+$.innerHTML=h+`</div></div>`}
+function pick(j){sfx.tap();vib(8);L.sel=j;show(false)}
+function check(){const q=L.qs[L.k],r=L.sel===q[2];L.checked=true;if(r){L.ok++;S.xp+=10;sfx.ok();vib(15)}else{L.hearts--;sfx.no();vib([60,40,60])}save();show(false,!r)}
+function next(){sfx.tap();if(L.hearts<=0)return end(false);L.k++;L.sel=null;L.checked=false;if(L.k>=L.qs.length)return end(true);show(true)}
+function end(win){
+if(win){if(!S.done.includes(L.i))S.done.push(L.i);S.xp+=20;const d=day();if(S.last!==d){const y=dk(new Date(Date.now()-864e5));S.streak=S.last===y?S.streak+1:1;S.last=d}save();syncSub();sfx.win();confetti();vib([40,30,40,30,90])}else sfx.lose();
+const nx=win&&L.i+1<flat.length;
+$.innerHTML=`<div class="center"><div class="big">${win?"🔮":"💔"}</div><h1>${win?"Lesson complete!":"Out of hearts"}</h1><p class="sub">${win?"Your mind is sharpening.":"Review and try again. Mastery takes practice."}</p>
+<div class="stats"><div>⭐ ${win?L.ok*10+20:L.ok*10}<small>XP</small></div><div>🎯 ${Math.round(L.ok/L.qs.length*100)}%<small>ACCURACY</small></div><div>🔥 ${S.streak}<small>STREAK</small></div></div>
+${nx?`<button class="btn" onclick="start(${L.i+1})">NEXT LESSON</button><div style="height:12px"></div>`:""}<button class="btn" style="${nx?"background:#2a2540;box-shadow:0 5px 0 #1a1630":""}" onclick="${win?"home()":`start(${L.i})`}">${win?"BACK TO PATH":"TRY AGAIN"}</button></div>`}
+/* settings & reminders */
+function settings(){
+const d=document.createElement("div");d.className="ov";d.onclick=e=>{if(e.target===d)d.remove()};
+d.innerHTML=`<div class="sheet"><h2>Settings</h2>
+<div class="row"><div>Sound effects</div><input class="sw" type="checkbox" id="s1" ${S.snd?"checked":""}></div>
+<div class="row"><div>Daily reminder<small>Nudge me to practice</small></div><input class="sw" type="checkbox" id="s2" ${S.rem?"checked":""}></div>
+<div class="row"><div>Reminder time</div><input type="time" id="s3" value="${S.remTime}"></div>
+<div style="text-align:center"><button class="link" id="s4">Reset progress</button></div></div>`;
+document.body.appendChild(d);
+d.querySelector("#s1").onchange=e=>{S.snd=e.target.checked;save();sfx.tap()};
+d.querySelector("#s2").onchange=async e=>{if(e.target.checked){const ok=await enableRem();e.target.checked=ok;S.rem=ok;if(ok)notify("Reminders on 🔮","I’ll nudge you to keep your streak alive.")}else S.rem=false;save();postRem()};
+d.querySelector("#s3").onchange=e=>{S.remTime=e.target.value||"19:00";S.notified="";save();postRem()};
+d.querySelector("#s4").onclick=()=>{if(confirm("Reset all progress?")){S={...S,xp:0,done:[],streak:0,last:""};save();d.remove();home()}}}
+async function enableRem(){
+if(!("Notification" in window)||!("PushManager" in window)){alert("Push isn’t available here. On iPhone: Share → Add to Home Screen, then open Arcana from the icon and try again.");return false}
+if(await Notification.requestPermission()!=="granted")return false;
+try{const r=await navigator.serviceWorker.ready;let k=(await(await fetch("/api/key")).json()).key;if(!k)throw new Error("Server keys missing");
+k=(k+"=".repeat((4-k.length%4)%4)).replace(/-/g,"+").replace(/_/g,"/");const u=Uint8Array.from(atob(k),c=>c.charCodeAt(0));
+if(!(await r.pushManager.getSubscription()))await r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:u});
+return true}catch(e){alert("Couldn’t set up push: "+e.message);return false}}
+async function syncSub(){try{const r=await navigator.serviceWorker.getRegistration(),sub=r&&await r.pushManager.getSubscription();if(!sub)return;
+await fetch("/api/subscribe",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({sub:sub.toJSON(),on:S.rem,time:S.remTime,tz:Intl.DateTimeFormat().resolvedOptions().timeZone,last:S.last,streak:S.streak})})}catch(e){}}
+async function notify(t,b){try{const r=await navigator.serviceWorker.getRegistration();const o={body:b,icon:"icon-192.png",badge:"icon-192.png",tag:"daily"};r?r.showNotification(t,o):new Notification(t,o)}catch(e){}}
+function postRem(){syncSub()}
+if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").then(()=>setTimeout(postRem,1500)).catch(()=>{}));
+home();
+</script>
+</body>
+</html>
